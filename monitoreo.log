@@ -1,0 +1,30 @@
+====================================================
+[2026-12-04 03:49:20] MONITOREO DEL SERVICIO
+---- 1. Estado de la API (/health) ----
+API OK -> {"base_de_datos":"conectada","estado":"ok"}
+---- 2. Estado de los contenedores ----
+NAME        IMAGE                COMMAND                  SERVICE   CREATED          STATUS                   PORTS
+est24_api   est24_api:1.0        "gunicorn --bind 0.0…"   api       45 minutes ago   Up 3 minutes (healthy)   0.0.0.0:8024->5000/tcp, [::]:8024->5000/tcp
+est24_db    postgres:16-alpine   "docker-entrypoint.s…"   db        45 minutes ago   Up 3 minutes (healthy)   5432/tcp
+---- 3. Ultimos logs (10 lineas) ----
+est24_db  | 2026-12-04 03:38:17.690 UTC [1] LOG:  database system is shut down
+est24_db  | 
+est24_db  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+est24_db  | 
+est24_db  | 2026-12-04 03:45:59.381 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+est24_db  | 2026-12-04 03:45:59.381 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+est24_db  | 2026-12-04 03:45:59.381 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+est24_db  | 2026-12-04 03:45:59.383 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+est24_db  | 2026-12-04 03:45:59.388 UTC [27] LOG:  database system was shut down at 2026-12-04 03:38:17 UTC
+est24_db  | 2026-12-04 03:45:59.396 UTC [1] LOG:  database system is ready to accept connections
+est24_api  | {"fecha": "2026-12-04T03:46:15+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 13.14, "ip": "127.0.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:46:46+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 11.37, "ip": "127.0.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:47:16+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 12.85, "ip": "127.0.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:47:26+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 12.19, "ip": "172.22.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:47:47+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 14.5, "ip": "127.0.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:48:17+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 13.76, "ip": "127.0.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:48:48+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 12.23, "ip": "127.0.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:49:18+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 13.79, "ip": "127.0.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:49:20+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 20.2, "ip": "172.22.0.1"}
+est24_api  | {"fecha": "2026-12-04T03:49:20+00:00", "nivel": "INFO", "mensaje": "peticion", "metodo": "GET", "ruta": "/health", "estado": 200, "duracion_ms": 12.18, "ip": "172.22.0.1"}
+
